@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="uk" data-theme="dark" data-preset="dv-neon-volt" class="scroll-smooth">
+<html lang="uk" data-theme="dark" data-preset="dv-project" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="DV Project — незалежна команда двох програмістів. Флагманський продукт DV Cleaner Beta 1.0 для Windows 10/11." />
   <title>DV Project — Системні утиліти для Windows | DV Cleaner Beta 1.0</title>
   <!-- Векторний Favicon із фірмовою неоновою монограмою DV -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='6' y='6' width='108' height='108' rx='26' fill='%23070a06' stroke='%2322c55e' stroke-width='4'/%3E%3Cpath d='M25 36 H46 C64 36 69 50 74 63 L81 80 L94 46 C96 40 99 37 104 35 C97 44 91 58 83 84 H77 L68 62 C62 47 57 42 45 42 H31 V78 H45 C52 78 57 74 60 68 L63 75 C59 81 52 84 44 84 H25 Z' fill='none' stroke='%23facc15' stroke-width='3.2' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <!-- Безкоштовні шрифти під ліцензією SIL Open Font License (OFL): Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='120' y2='120' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23a855f7'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='6' y='6' width='108' height='108' rx='26' fill='%2306040d' stroke='url(%23g)' stroke-width='5'/%3E%3Cpath d='M26 36 H45 C61 36 67 48 72 60 L80 80 L93 48 C96 41 99 37 104 35 C97 44 91 58 83 84 H77 L68 62 C62 47 57 42 45 42 H32 V78 H45 C52 78 57 74 60 68 L63 75 C59 81 52 84 44 84 H26 Z' fill='none' stroke='url(%23g)' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <!-- Безкоштовний шрифт під ліцензією SIL Open Font License (OFL): Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -80,22 +80,22 @@
       --modal-bg: #ffffff;
     }
 
-    [data-preset="dv-neon-volt"] {
-      --dv-cyan: #facc15;
-      --dv-magenta: #22c55e;
-      --dv-bg-accent: #0c120a;
-      --dv-glow: drop-shadow(0 0 8px rgba(250, 204, 21, 0.35)) drop-shadow(0 0 12px rgba(34, 197, 94, 0.35));
-      --bg-page: #070a06;
-      --bg-card: rgba(12, 18, 10, 0.82);
-      --bg-card-hover: rgba(18, 26, 15, 0.92);
-      --bg-nav: rgba(7, 10, 6, 0.86);
-      --border-subtle: rgba(250, 204, 21, 0.22);
-      --border-glow: rgba(34, 197, 94, 0.45);
-      --orb-cyan: rgba(250, 204, 21, 0.12);
-      --orb-magenta: rgba(34, 197, 94, 0.12);
-      --input-bg: rgba(9, 13, 8, 0.9);
-      --preview-sidebar: rgba(9, 13, 8, 0.96);
-      --modal-bg: #0c120a;
+    [data-preset="dv-project"] {
+      --dv-cyan: #a855f7;
+      --dv-magenta: #ec4899;
+      --dv-bg-accent: #1e1338;
+      --dv-glow: drop-shadow(0 0 8px rgba(168, 85, 247, 0.5)) drop-shadow(0 0 14px rgba(236, 72, 153, 0.35));
+      --bg-page: #06040d;
+      --bg-card: rgba(18, 13, 34, 0.72);
+      --bg-card-hover: rgba(26, 19, 48, 0.88);
+      --bg-nav: rgba(6, 4, 13, 0.82);
+      --border-subtle: rgba(168, 85, 247, 0.22);
+      --border-glow: rgba(236, 72, 153, 0.42);
+      --orb-cyan: rgba(168, 85, 247, 0.14);
+      --orb-magenta: rgba(236, 72, 153, 0.13);
+      --input-bg: rgba(10, 7, 22, 0.85);
+      --preview-sidebar: rgba(11, 8, 24, 0.94);
+      --modal-bg: #0f0a1f;
     }
 
     * { box-sizing: border-box; }
@@ -265,23 +265,35 @@
       font-weight: 600;
     }
 
-    /* Стилі Page Builder */
-    .dv-pb-divider {
-      border: none;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--dv-cyan), var(--dv-magenta), transparent);
-      opacity: 0.7;
+
+    /* Плавне оновлення меню та контенту прев'ю DV Cleaner */
+    .preview-view {
+      transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 1;
+      transform: translateY(0);
     }
-    .dv-pb-drag-over {
-      border-color: var(--dv-magenta) !important;
-      box-shadow: 0 0 0 2px var(--orb-magenta);
+    .preview-view.preview-fading {
+      opacity: 0;
+      transform: translateY(8px);
     }
-    body.dv-builder-editing .dv-pb-block {
-      outline: 1px dashed var(--border-glow);
-      outline-offset: 4px;
-      border-radius: 16px;
+    #previewPanelTitle,
+    #previewPanelSubtitle,
+    #previewRefreshBtn {
+      transition: opacity 0.24s ease, transform 0.24s ease, background 0.25s ease, box-shadow 0.25s ease;
     }
-    body.dv-builder-editing .dv-pb-hidden { opacity: 0.4; }
+    .preview-text-fading {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    @keyframes dvBarShimmer {
+      0% { filter: brightness(1); }
+      50% { filter: brightness(1.25); }
+      100% { filter: brightness(1); }
+    }
+    .preview-updating {
+      animation: dvBarShimmer 0.6s ease;
+    }
+
   </style>
 </head>
 <body class="antialiased">
@@ -318,7 +330,7 @@
         </span>
         <div class="flex flex-col leading-tight">
           <span class="font-display font-bold text-base tracking-tight" style="color: var(--text-primary);">DV Project</span>
-          <span id="navPresetBadge" class="text-[10px] font-semibold tracking-wider uppercase font-mono-tech" style="color: var(--dv-cyan);">Neon Volt</span>
+          <span id="navPresetBadge" class="text-[10px] font-semibold tracking-wider uppercase font-mono-tech" style="color: var(--dv-cyan);">Neon Purple</span>
         </div>
       </a>
 
@@ -353,7 +365,7 @@
         </h1>
 
         <p class="text-base sm:text-lg lg:text-xl leading-relaxed max-w-2xl mx-auto mb-8" style="color: var(--text-secondary);">
-          Єдина платформа двох незалежних розробників для швидких, безпечних та естетичних системних утиліт під Windows 10/11.
+          Єдина платформа двох незалежних розробників для швидких, безпечних та естетичних системних утиліт під Windows 10/11. <strong>Повністю безкоштовно та без реклами.</strong>
         </p>
 
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-12">
@@ -370,6 +382,19 @@
             </svg>
             <span>Завантажити DV Cleaner Beta 1.0</span>
           </button>
+        </div>
+
+        <!-- Плашка переваг: безкоштовно та без реклами -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 text-xs font-medium mb-10" style="color: var(--text-secondary);">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border" style="background: var(--bg-card); border-color: var(--border-subtle);">
+            <span style="color: var(--dv-magenta);">✓</span> Повністю безкоштовна
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border" style="background: var(--bg-card); border-color: var(--border-subtle);">
+            <span style="color: var(--dv-cyan);">✓</span> Без реклами та трекерів
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border" style="background: var(--bg-card); border-color: var(--border-subtle);">
+            <span style="color: var(--dv-magenta);">✓</span> Windows 10 / 11 (x64)
+          </span>
         </div>
 
         <div id="countdownSection" class="glass-card rounded-3xl p-5 sm:p-6 max-w-xl mx-auto mb-14">
@@ -473,10 +498,18 @@
               <!-- Вкладка: Очищення / Аналітика дисків -->
               <div id="previewViewAnalytics" class="preview-view grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
                 <div class="flex items-center justify-center py-2">
-                  <div id="previewDonut" class="relative w-28 h-28 rounded-full flex items-center justify-center transition-all duration-500"
-                       style="background: conic-gradient(var(--dv-cyan) 0% 24%, var(--dv-magenta) 24% 70%, var(--preview-bar-bg) 70% 100%);">
-                    <div class="w-20 h-20 rounded-full flex flex-col items-center justify-center" style="background: var(--bg-page);">
-                      <span id="previewPercent" class="text-lg font-extrabold" style="color: var(--text-primary);">70%</span>
+                  <div id="previewDonut" class="relative w-28 h-28 flex items-center justify-center">
+                    <svg class="w-28 h-28 -rotate-90" viewBox="0 0 100 100" aria-hidden="true">
+                      <circle cx="50" cy="50" r="40" fill="none" stroke="var(--preview-bar-bg)" stroke-width="11" />
+                      <circle id="previewRingMagenta" cx="50" cy="50" r="40" fill="none" stroke="var(--dv-magenta)" stroke-width="11"
+                              stroke-dasharray="251.33" stroke-dashoffset="75.40" stroke-linecap="round"
+                              style="transition: stroke-dashoffset 0.75s cubic-bezier(0.22, 1, 0.36, 1);" />
+                      <circle id="previewRingCyan" cx="50" cy="50" r="40" fill="none" stroke="var(--dv-cyan)" stroke-width="11"
+                              stroke-dasharray="251.33" stroke-dashoffset="191.01" stroke-linecap="round"
+                              style="transition: stroke-dashoffset 0.75s cubic-bezier(0.22, 1, 0.36, 1);" />
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                      <span id="previewPercent" class="text-lg font-extrabold tabular-nums" style="color: var(--text-primary);">70%</span>
                       <span class="text-[10px]" style="color: var(--text-muted);">зайнято</span>
                     </div>
                   </div>
@@ -489,7 +522,7 @@
                       <span id="previewSize1" style="color: var(--text-muted);">21,7 ГБ</span>
                     </div>
                     <div class="h-2 rounded-full overflow-hidden" style="background: var(--preview-bar-bg);">
-                      <div id="previewBar1" class="h-full rounded-full w-4/5 transition-all duration-500" style="background: linear-gradient(90deg, var(--dv-cyan), var(--dv-magenta));"></div>
+                      <div id="previewBar1" class="h-full rounded-full w-4/5 transition-all duration-700 ease-out" style="background: linear-gradient(90deg, var(--dv-cyan), var(--dv-magenta));"></div>
                     </div>
                   </div>
                   <div>
@@ -498,7 +531,7 @@
                       <span id="previewSize2" class="font-semibold" style="color: var(--dv-cyan);">3,4 ГБ</span>
                     </div>
                     <div class="h-2 rounded-full overflow-hidden" style="background: var(--preview-bar-bg);">
-                      <div id="previewBar2" class="h-full rounded-full w-2/5 transition-all duration-500" style="background: var(--dv-magenta);"></div>
+                      <div id="previewBar2" class="h-full rounded-full w-2/5 transition-all duration-700 ease-out" style="background: var(--dv-magenta);"></div>
                     </div>
                   </div>
                   <div>
@@ -507,7 +540,7 @@
                       <span id="previewSize3" style="color: var(--text-muted);">0,8 ГБ</span>
                     </div>
                     <div class="h-2 rounded-full overflow-hidden" style="background: var(--preview-bar-bg);">
-                      <div id="previewBar3" class="h-full rounded-full w-1/5 transition-all duration-500" style="background: var(--dv-cyan);"></div>
+                      <div id="previewBar3" class="h-full rounded-full w-1/5 transition-all duration-700 ease-out" style="background: var(--dv-cyan);"></div>
                     </div>
                   </div>
                 </div>
@@ -676,23 +709,81 @@
     <!-- 4. ЕКОСИСТЕМА ПРОЄКТІВ (ЛИШЕ WINDOWS) -->
     <section id="ecosystem" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24 sm:mt-32">
       <div class="text-center max-w-2xl mx-auto mb-12 reveal">
-        <span class="text-xs font-bold uppercase tracking-widest dv-gradient-text">Екосистема</span>
+        <span class="text-xs font-bold uppercase tracking-widest dv-gradient-text">Екосистема DV Project</span>
         <h2 class="text-3xl sm:text-4xl font-bold tracking-tight mt-2 mb-3">Майбутні та поточні проєкти</h2>
         <p class="text-sm sm:text-base" style="color: var(--text-secondary);">
-          Зосереджуємося на створенні швидких, легких та зручних інструментів для Windows.
+          Зосереджуємося на створенні швидких, легких та безкоштовних інструментів для Windows без реклами.
         </p>
       </div>
 
-      <div class="max-w-3xl mx-auto reveal">
-        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between">
+      <!-- 2 картки проєктів: DV Cleaner + DV Studio Hub -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+        <!-- Картка 1: DV Cleaner Beta 1.0 -->
+        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between relative overflow-hidden border" style="border-color: var(--border-glow);">
           <div>
-            <div class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-semibold mb-4 border" style="color: var(--dv-cyan); border-color: var(--border-subtle);">У розробці • Windows</div>
-            <h3 class="text-2xl font-bold mb-2">DV Studio Hub</h3>
-            <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">Єдиний лаунчер та центр оновлень для всіх утиліт DV Project. Дозволить миттєво завантажувати нові модулі, перевіряти стан системи та отримувати патчі.</p>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold border" style="color: var(--dv-cyan); border-color: var(--border-glow); background: var(--orb-cyan);">
+                <span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background: var(--dv-cyan);"></span>
+                Реліз 3 січня 2027 • Windows
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border" style="color: var(--dv-magenta); border-color: var(--border-subtle);">Beta 1.0</span>
+            </div>
+            <h3 class="text-2xl font-bold mb-2.5">DV Cleaner</h3>
+            <p class="text-sm leading-relaxed mb-5" style="color: var(--text-secondary);">
+              Флагманська утиліта для швидкого очищення системи, аналітики дисків, чистого видалення програм та перегляду історії сканувань. Повністю безкоштовно та без реклами.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="text-[11px] px-2.5 py-1 rounded-lg border" style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-secondary);">Очищення кешу</span>
+              <span class="text-[11px] px-2.5 py-1 rounded-lg border" style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-secondary);">Аналітика дисків</span>
+              <span class="text-[11px] px-2.5 py-1 rounded-lg border" style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-secondary);">Деінсталятор</span>
+            </div>
           </div>
-          <div class="mt-6 pt-4 border-t text-xs font-medium flex items-center justify-between" style="border-color: var(--border-subtle); color: var(--text-muted);">
-            <span>Платформа: Windows 10/11</span><span>2027</span>
+          <div class="pt-4 border-t flex flex-wrap items-center justify-between gap-3" style="border-color: var(--border-subtle);">
+            <span class="text-xs font-medium" style="color: var(--text-muted);">Windows 10/11 (x64) • Free &amp; No Ads</span>
+            <a href="#features" class="dv-btn-primary px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5">
+              <span>Детальніше</span>
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+            </a>
           </div>
+        </div>
+
+        <!-- Картка 2: DV Studio Hub -->
+        <div class="glass-card rounded-3xl p-7 flex flex-col justify-between relative overflow-hidden">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold border" style="color: var(--dv-magenta); border-color: var(--border-subtle);">
+                У розробці • Windows
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border" style="color: var(--text-muted); border-color: var(--border-subtle);">2027</span>
+            </div>
+            <h3 class="text-2xl font-bold mb-2.5">DV Studio Hub</h3>
+            <p class="text-sm leading-relaxed mb-5" style="color: var(--text-secondary);">
+              Єдиний лаунчер та центр оновлень для всіх утиліт DV Project. Дозволить миттєво завантажувати нові модулі, перевіряти стан системи та отримувати патчі.
+            </p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="text-[11px] px-2.5 py-1 rounded-lg border" style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-secondary);">Автооновлення</span>
+              <span class="text-[11px] px-2.5 py-1 rounded-lg border" style="background: var(--input-bg); border-color: var(--border-subtle); color: var(--text-secondary);">Єдиний лаунчер</span>
+            </div>
+          </div>
+          <div class="pt-4 border-t flex flex-wrap items-center justify-between gap-3" style="border-color: var(--border-subtle);">
+            <span class="text-xs font-medium" style="color: var(--text-muted);">Платформа: Windows 10/11</span>
+            <a href="https://t.me/DV_Projects" target="_blank" rel="noopener noreferrer" class="dv-btn-secondary px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5">
+              <span>Слідкувати в Telegram</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Промо-банер екосистеми -->
+      <div class="mt-8 glass-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 border reveal" style="border-color: var(--border-glow); background: linear-gradient(135deg, var(--orb-cyan), var(--bg-card) 55%, var(--orb-magenta));">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest dv-gradient-text">Відкритий розвиток</span>
+          <h3 class="text-xl sm:text-2xl font-bold mt-1">Є ідея для нової утиліти Windows?</h3>
+          <p class="text-xs sm:text-sm mt-1" style="color: var(--text-secondary);">Пишіть нам у Telegram або на пошту — ми читаємо кожну пропозицію та оновлюємо проєкти за фідбеком.</p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a href="https://t.me/DV_Projects" target="_blank" rel="noopener noreferrer" class="dv-btn-primary px-5 py-2.5 rounded-xl text-xs font-semibold">Наш Telegram</a>
+          <a href="https://github.com/dvxproject" target="_blank" rel="noopener noreferrer" class="dv-btn-secondary px-5 py-2.5 rounded-xl text-xs font-semibold">GitHub</a>
         </div>
       </div>
     </section>
@@ -774,8 +865,6 @@
       </div>
     </section>
 
-    <!-- КОНТЕЙНЕР КОРИСТУВАЦЬКИХ БЛОКІВ PAGE BUILDER -->
-    <div id="dv-builder-root" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-16 space-y-6"></div>
   </main>
 
   <!-- 7. ФУТЕР (АДМІН-КНОПКУ ПОВНІСТЮ ПРИХОВАНО) -->
@@ -796,7 +885,7 @@
         </span>
         <div class="text-xs" style="color: var(--text-muted);">
           <p class="font-semibold" style="color: var(--text-primary);">© 2026–2027 DV Project. Усі права захищено.</p>
-          <p class="mt-0.5">Швидкі та безпечні утиліти для Windows • Шрифт: Inter (SIL OFL).</p>
+          <p class="mt-0.5">Безкоштовні та безрекламні утиліти для Windows • Шрифт: Inter (SIL OFL).</p>
         </div>
       </div>
 
@@ -808,409 +897,89 @@
     </div>
   </footer>
 
-  <!-- 8. ПРИХОВАНЕ МОДАЛЬНЕ ВІКНО АДМІН-ПАНЕЛІ (відкривається лише через Ctrl+Shift+A або #admin) -->
-  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
-    <div id="adminModalCard" class="w-full max-w-3xl rounded-3xl border shadow-2xl overflow-hidden transition-all"
-         style="background: var(--modal-bg); border-color: var(--border-glow); color: var(--text-primary);">
-      <div class="px-6 py-4 border-b flex items-center justify-between" style="border-color: var(--border-subtle);">
-        <div class="flex items-center gap-2.5">
-          <span class="w-2.5 h-2.5 rounded-full" style="background: var(--dv-cyan);"></span>
-          <h3 class="font-display font-bold text-base">Адмін-панель DV Project</h3>
-        </div>
-        <button id="closeAdminBtn" type="button" class="p-1.5 rounded-lg opacity-70 hover:opacity-100 cursor-pointer" aria-label="Закрити">
-          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Крок 1: Вхід за паролем -->
-      <div id="adminLoginView" class="p-6 max-w-md mx-auto">
-        <p class="text-sm mb-4" style="color: var(--text-secondary);">
-          Введіть пароль адміністратора для керування темою, проєктами, іконками та конструктором сторінки.
-        </p>
-        <form id="adminLoginForm" class="space-y-4">
-          <input id="adminPasswordInput" type="password" required placeholder="Пароль адміністратора" class="dv-input w-full px-4 py-3 rounded-xl text-sm" />
-          <p id="adminAuthError" class="hidden text-xs text-rose-400 font-medium">Невірний пароль. Спробуйте ще раз.</p>
-          <button type="submit" class="dv-btn-primary w-full py-3 rounded-xl text-sm font-semibold cursor-pointer">Увійти</button>
-        </form>
-      </div>
-
-      <!-- Крок 2: Панель керування -->
-      <div id="adminDashboardView" class="hidden p-6 max-h-[82vh] overflow-y-auto space-y-6">
-        <div class="grid grid-cols-3 gap-2 p-1 rounded-2xl border" style="background: var(--input-bg); border-color: var(--border-subtle);">
-          <button id="tabBtnThemes" type="button" class="py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer dv-btn-primary">Теми та контакти</button>
-          <button id="tabBtnIcons" type="button" class="py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer" style="color: var(--text-secondary);">Іконки</button>
-          <button id="tabBtnBuilder" type="button" class="py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer" style="color: var(--text-secondary);">Конструктор</button>
-        </div>
-
-        <!-- Вкладка 1: Теми та контакти -->
-        <div id="adminTabThemes" class="space-y-6">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-2.5">
-              <label class="block text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Активний проєкт / Тема сайту</label>
-              <button id="resetThemesBtn" type="button" class="text-[11px] font-medium hover:underline cursor-pointer" style="color: var(--dv-cyan);">Скинути до стандартних</button>
-            </div>
-            <select id="presetSelect" class="dv-input w-full px-4 py-3 rounded-xl text-sm cursor-pointer">
-              <option value="dv-neon-volt">DV Neon Volt (Yellow–Green)</option>
-              <option value="dv-project">DV Project (Фіолетово-чорний неон)</option>
-              <option value="dv-cleaner">DV Cleaner Beta 1.0 (Бірюзово-пурпуровий)</option>
-              <option value="light-minimal">Світла тема (Мінімалістичний стиль)</option>
-            </select>
-            <div id="customThemesList" class="mt-3 space-y-2 hidden"></div>
-          </div>
-
-          <div class="rounded-2xl p-4 border space-y-3.5" style="background: var(--input-bg); border-color: var(--border-subtle);">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full" style="background: var(--dv-magenta);"></span>
-              <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-primary);">Конструктор тем (Створити нову тему)</p>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-[11px] font-medium mb-1" style="color: var(--text-secondary);">Назва теми *</label>
-                <input id="newThemeName" type="text" placeholder="Напр.: Yellow-Green Neon" class="dv-input w-full px-3 py-2 rounded-xl text-xs" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-medium mb-1" style="color: var(--text-secondary);">Бейдж (необов'язково)</label>
-                <input id="newThemeBadge" type="text" placeholder="Напр.: Beta 1.0" class="dv-input w-full px-3 py-2 rounded-xl text-xs" />
-              </div>
-            </div>
-            <div>
-              <label class="block text-[11px] font-medium mb-1" style="color: var(--text-secondary);">Базовий режим</label>
-              <select id="newThemeMode" class="dv-input w-full px-3 py-2 rounded-xl text-xs cursor-pointer">
-                <option value="dark">Темна тема</option>
-                <option value="light">Світла тема</option>
-              </select>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label class="block text-[11px] font-medium mb-1" style="color: var(--text-secondary);">Основний неон</label>
-                <div class="flex items-center gap-1.5">
-                  <input id="newThemeCyanPicker" type="color" class="w-9 h-8" value="#84cc16" />
-                  <input id="newThemeCyanHex" type="text" class="dv-input flex-1 min-w-0 px-2 py-1.5 rounded-lg text-[11px] font-mono" value="#84cc16" />
-                </div>
-              </div>
-              <div>
-                <label class="block text-[11px] font-medium mb-1" style="color: var(--text-secondary);">Додатковий неон</label>
-                <div class="flex items-center gap-1.5">
-                  <input id="newThemeMagentaPicker" type="color" class="w-9 h-8" value="#facc15" />
-                  <input id="newThemeMagentaHex" type="text" class="dv-input flex-1 min-w-0 px-2 py-1.5 rounded-lg text-[11px] font-mono" value="#facc15" />
-                </div>
-              </div>
-              <div>
-                <label class="block text-[11px] font-medium mb-1" style="color: var(--text-secondary);">Фон сторінки</label>
-                <div class="flex items-center gap-1.5">
-                  <input id="newThemeBgPicker" type="color" class="w-9 h-8" value="#090b08" />
-                  <input id="newThemeBgHex" type="text" class="dv-input flex-1 min-w-0 px-2 py-1.5 rounded-lg text-[11px] font-mono" value="#090b08" />
-                </div>
-              </div>
-            </div>
-            <label class="flex items-center justify-between gap-3 cursor-pointer pt-1">
-              <span class="text-xs font-medium" style="color: var(--text-secondary);">Увімкнути неонове світіння</span>
-              <input id="newThemeGlow" type="checkbox" class="w-4 h-4 accent-purple-500" checked />
-            </label>
-            <button id="createThemeBtn" type="button" class="dv-btn-primary w-full py-2.5 rounded-xl text-xs font-semibold cursor-pointer">Зберегти та застосувати тему</button>
-          </div>
-
-          <div class="grid grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Основний акцент (Cyan)</label>
-              <div class="flex items-center gap-2">
-                <input id="primaryColorPicker" type="color" class="w-11 h-10" value="#facc15" />
-                <input id="primaryColorHex" type="text" class="dv-input flex-1 px-3 py-2 rounded-xl text-xs font-mono" value="#facc15" />
-              </div>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold mb-1.5" style="color: var(--text-secondary);">Додатковий акцент</label>
-              <div class="flex items-center gap-2">
-                <input id="accentColorPicker" type="color" class="w-11 h-10" value="#22c55e" />
-                <input id="accentColorHex" type="text" class="dv-input flex-1 px-3 py-2 rounded-xl text-xs font-mono" value="#22c55e" />
-              </div>
-            </div>
-          </div>
-
-          <div class="space-y-3 pt-2 border-t" style="border-color: var(--border-subtle);">
-            <label class="flex items-center justify-between gap-3 cursor-pointer">
-              <span class="text-sm font-medium">Показувати таймер до 3 січня 2027</span>
-              <input id="toggleCountdown" type="checkbox" class="w-4 h-4 accent-purple-500" checked />
-            </label>
-            <label class="flex items-center justify-between gap-3 cursor-pointer">
-              <span class="text-sm font-medium">Показувати форму підписки</span>
-              <input id="toggleSubscribe" type="checkbox" class="w-4 h-4 accent-purple-500" checked />
-            </label>
-          </div>
-
-          <div class="space-y-3 pt-2 border-t" style="border-color: var(--border-subtle);">
-            <p class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-muted);">Контакти та посилання</p>
-            <input id="inputTelegram" type="text" placeholder="Telegram (https://t.me/DV_Projects)" class="dv-input w-full px-3.5 py-2.5 rounded-xl text-xs" />
-            <input id="inputGithub" type="text" placeholder="GitHub (https://github.com/dvxproject)" class="dv-input w-full px-3.5 py-2.5 rounded-xl text-xs" />
-            <input id="inputEmail" type="email" placeholder="Email (dv.xproject@gmail.com)" class="dv-input w-full px-3.5 py-2.5 rounded-xl text-xs" />
-          </div>
-
-          <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
-            <button id="saveAdminSettingsBtn" type="button" class="dv-btn-primary flex-1 py-3 rounded-xl text-sm font-semibold cursor-pointer">Зберегти та застосувати для всіх</button>
-            <button id="logoutAdminBtn" type="button" class="dv-btn-secondary px-5 py-3 rounded-xl text-sm font-semibold cursor-pointer">Вийти</button>
-          </div>
-        </div>
-
-        <!-- Вкладка 2: Менеджер іконок -->
-        <div id="adminTabIcons" class="hidden space-y-4">
-          <div>
-            <h4 class="text-sm font-bold" style="color: var(--text-primary);">Менеджер іконок (Заміна без коду)</h4>
-            <p class="text-[11px] mt-0.5" style="color: var(--text-muted);">Завантажте файл (PNG, SVG, JPG, WEBP), вставте URL зображення або сирий &lt;svg&gt;...&lt;/svg&gt; код.</p>
-          </div>
-          <div id="iconManagerList" class="space-y-3"></div>
-          <div class="pt-3 border-t" style="border-color: var(--border-subtle);">
-            <button id="resetAllIconsBtn" type="button" class="dv-btn-secondary w-full py-2.5 rounded-xl text-xs font-semibold cursor-pointer text-rose-400 border-rose-500/30 hover:border-rose-400">
-              Скинути всі іконки до стандартних
-            </button>
-          </div>
-        </div>
-
-        <!-- Вкладка 3: Візуальний Конструктор (Page Builder) -->
-        <div id="adminTabBuilder" class="hidden space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b" style="border-color: var(--border-subtle);">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button id="pbUndoBtn" type="button" class="dv-btn-secondary px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer" title="Скасувати (Undo)">↩ Undo</button>
-              <button id="pbRedoBtn" type="button" class="dv-btn-secondary px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer" title="Повернути (Redo)">↪ Redo</button>
-              <button id="pbPreviewToggleBtn" type="button" class="dv-btn-secondary px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">👁 Попередній перегляд</button>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button id="pbExportBtn" type="button" class="dv-btn-secondary px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">⬇ Експорт JSON</button>
-              <label class="dv-btn-secondary px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">
-                ⬆ Імпорт JSON
-                <input id="pbImportInput" type="file" accept=".json" class="hidden" />
-              </label>
-              <button id="pbResetBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer text-rose-400 border border-rose-500/30 hover:border-rose-400">Скинути</button>
-              <button id="pbSaveBtn" type="button" class="dv-btn-primary px-4 py-1.5 rounded-xl text-xs font-semibold cursor-pointer">💾 Зберегти</button>
-            </div>
-          </div>
-
-          <div class="rounded-2xl p-3.5 border" style="background: var(--input-bg); border-color: var(--border-subtle);">
-            <p class="text-[11px] font-bold uppercase tracking-wider mb-2" style="color: var(--text-muted);">+ Додати новий блок / віджет</p>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" data-add-widget="text" class="dv-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">+ Текст / Заголовок</button>
-              <button type="button" data-add-widget="button" class="dv-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">+ Кнопка (CTA)</button>
-              <button type="button" data-add-widget="card" class="dv-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">+ Картка проєкту</button>
-              <button type="button" data-add-widget="image" class="dv-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">+ Зображення / Банер</button>
-              <button type="button" data-add-widget="spacer" class="dv-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">+ Відступ / Лінія</button>
-              <button type="button" data-add-widget="grid" class="dv-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">+ Сітка (2/3 колонки)</button>
-              <button type="button" data-add-widget="html" class="dv-btn-secondary px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer">+ HTML / Embed</button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
-            <div class="md:col-span-5 space-y-2">
-              <p class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--text-muted);">Блоки сторінки (Drag &amp; Drop)</p>
-              <div id="pbBlocksList" class="space-y-2"></div>
-            </div>
-            <div class="md:col-span-7">
-              <p class="text-[11px] font-bold uppercase tracking-wider mb-2" style="color: var(--text-muted);">Інспектор властивостей</p>
-              <div id="pbInspector" class="rounded-2xl p-4 border space-y-3 text-xs" style="background: var(--input-bg); border-color: var(--border-subtle);">
-                <p style="color: var(--text-muted);">Виберіть будь-який блок зліва або додайте новий, щоб відредагувати його вміст і стилі.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
   <!-- Toast-сповіщення -->
   <div id="toast" class="fixed bottom-6 right-6 z-50 hidden glass-card px-5 py-3.5 rounded-2xl border text-sm font-medium shadow-2xl max-w-sm"
        style="border-color: var(--dv-cyan); color: var(--text-primary);"></div>
 
-  <script type="module">
-    const ADMIN_PASSWORD = "sVA70ZtYvCpubLMf";
-
-    const PRESETS = {
-      "dv-neon-volt": { theme: "dark", cyan: "#facc15", magenta: "#22c55e", bg: "#070a06", glow: true, badge: "Neon Volt", hero: "DV Cleaner Beta 1.0 • Публічний реліз 3 січня 2027" },
-      "dv-project": { theme: "dark", cyan: "#a855f7", magenta: "#ec4899", badge: "Software Studio", hero: "DV Project • Фіолетовий неон" },
-      "dv-cleaner": { theme: "dark", cyan: "#22d3ee", magenta: "#e879f9", badge: "DV Cleaner Beta 1.0", hero: "DV Cleaner Beta 1.0 • Публічний реліз 3 січня 2027" },
-      "light-minimal": { theme: "light", cyan: "#0284c7", magenta: "#9333ea", badge: "Light Edition", hero: "DV Project • Світлий мінімалістичний стиль" }
-    };
-
-    const DEFAULT_SETTINGS = {
-      preset: "dv-neon-volt", primaryColor: "#facc15", accentColor: "#22c55e",
-      customBg: "#070a06", customGlow: true, showCountdown: true, showSubscribe: true,
-      telegram: "https://t.me/DV_Projects",
-      github: "https://github.com/dvxproject",
-      email: "dv.xproject@gmail.com"
-    };
-
-    const CUSTOM_THEMES_KEY = "dv-project-custom-themes";
-    let customThemes = {};
-    try { const s = localStorage.getItem(CUSTOM_THEMES_KEY); if (s) customThemes = JSON.parse(s) || {}; } catch (e) {}
-
-    function getAllPresets() { return { ...PRESETS, ...customThemes }; }
-    function saveCustomThemes() { try { localStorage.setItem(CUSTOM_THEMES_KEY, JSON.stringify(customThemes)); } catch (e) {} }
-
-    function renderPresetOptions() {
-      const select = document.getElementById("presetSelect");
-      const list = document.getElementById("customThemesList");
-      const currentVal = currentSettings.preset;
-      select.innerHTML = "";
-      const builtInLabels = {
-        "dv-neon-volt": "DV Neon Volt (Yellow–Green)",
-        "dv-project": "DV Project (Фіолетово-чорний неон)",
-        "dv-cleaner": "DV Cleaner Beta 1.0 (Бірюзово-пурпуровий)",
-        "light-minimal": "Світла тема (Мінімалістичний стиль)"
-      };
-      Object.keys(PRESETS).forEach((key) => {
-        const opt = document.createElement("option");
-        opt.value = key; opt.textContent = builtInLabels[key] || key;
-        select.appendChild(opt);
-      });
-      const customKeys = Object.keys(customThemes);
-      if (customKeys.length > 0) {
-        const group = document.createElement("optgroup");
-        group.label = "Мої власні теми";
-        customKeys.forEach((key) => {
-          const t = customThemes[key];
-          const opt = document.createElement("option");
-          opt.value = key; opt.textContent = `${t.name}${t.badge ? ` (${t.badge})` : ""}`;
-          group.appendChild(opt);
-        });
-        select.appendChild(group);
-      }
-      select.value = getAllPresets()[currentVal] ? currentVal : "dv-neon-volt";
-
-      if (customKeys.length === 0) { list.classList.add("hidden"); list.innerHTML = ""; }
-      else {
-        list.classList.remove("hidden"); list.innerHTML = "";
-        customKeys.forEach((key) => {
-          const t = customThemes[key];
-          const row = document.createElement("div");
-          row.className = "flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs";
-          row.style.background = "var(--input-bg)";
-          row.style.borderColor = currentSettings.preset === key ? "var(--dv-cyan)" : "var(--border-subtle)";
-          const info = document.createElement("div");
-          info.className = "flex items-center gap-2 min-w-0 cursor-pointer flex-1";
-          info.innerHTML = `<span class="w-3 h-3 rounded-full shrink-0" style="background: linear-gradient(135deg, ${t.cyan}, ${t.magenta});"></span><span class="font-medium truncate">${t.name}</span><span class="text-[10px] opacity-60 shrink-0">${t.theme === "light" ? "Світла" : "Темна"}</span>`;
-          info.addEventListener("click", () => {
-            applySettings({ ...currentSettings, preset: key, primaryColor: t.cyan, accentColor: t.magenta, customBg: t.bg || "", customGlow: t.glow !== false });
-            renderPresetOptions();
-          });
-          const delBtn = document.createElement("button");
-          delBtn.type = "button";
-          delBtn.className = "text-[11px] font-semibold text-rose-400 hover:text-rose-300 cursor-pointer shrink-0 px-2 py-0.5 rounded-lg hover:bg-rose-500/10";
-          delBtn.textContent = "Видалити";
-          delBtn.addEventListener("click", () => {
-            delete customThemes[key]; saveCustomThemes();
-            if (currentSettings.preset === key) {
-              const p = PRESETS["dv-neon-volt"];
-              applySettings({ ...currentSettings, preset: "dv-neon-volt", primaryColor: p.cyan, accentColor: p.magenta, customBg: p.bg, customGlow: true });
-            }
-            renderPresetOptions(); showToast("Тему видалено.");
-          });
-          row.appendChild(info); row.appendChild(delBtn); list.appendChild(row);
-        });
-      }
-    }
-
-    let currentSettings = { ...DEFAULT_SETTINGS };
-    let firestoreApi = null;
+  <script>
     const toastEl = document.getElementById("toast");
     let toastTimer = null;
     function showToast(msg) {
-      toastEl.textContent = msg; toastEl.classList.remove("hidden");
-      clearTimeout(toastTimer); toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 3500);
+      toastEl.textContent = msg;
+      toastEl.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.add("hidden"), 3500);
     }
     window.dvToast = showToast;
 
-    function applySettings(s) {
-      currentSettings = { ...DEFAULT_SETTINGS, ...s };
-      const presetInfo = getAllPresets()[currentSettings.preset] || PRESETS["dv-neon-volt"];
-      const html = document.documentElement;
-      html.setAttribute("data-theme", presetInfo.theme);
-      html.setAttribute("data-preset", currentSettings.preset);
-      html.style.setProperty("--dv-cyan", currentSettings.primaryColor);
-      html.style.setProperty("--dv-magenta", currentSettings.accentColor);
-      const bgToApply = currentSettings.customBg || presetInfo.bg || "";
-      if (bgToApply) html.style.setProperty("--bg-page", bgToApply); else html.style.removeProperty("--bg-page");
-      const glowEnabled = currentSettings.customGlow !== undefined ? currentSettings.customGlow : (presetInfo.glow !== false);
-      if (glowEnabled) {
-        html.style.setProperty("--dv-glow", currentSettings.preset === "dv-neon-volt"
-          ? "drop-shadow(0 0 8px rgba(250, 204, 21, 0.35)) drop-shadow(0 0 12px rgba(34, 197, 94, 0.35))"
-          : `drop-shadow(0 0 8px ${currentSettings.primaryColor}80)`);
-      } else { html.style.setProperty("--dv-glow", "none"); }
-
-      const favLink = document.querySelector('link[rel="icon"]');
-      if (favLink) {
-        const c1 = encodeURIComponent(currentSettings.primaryColor);
-        const c2 = encodeURIComponent(currentSettings.accentColor);
-        const bgFav = encodeURIComponent(bgToApply || (presetInfo.theme === "light" ? "#f5f3ff" : "#07040e"));
-        favLink.href = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='120' y2='120' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='${c1}'/%3E%3Cstop offset='1' stop-color='${c2}'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='6' y='6' width='108' height='108' rx='26' fill='${bgFav}' stroke='url(%23g)' stroke-width='4'/%3E%3Cpath d='M25 36 H46 C64 36 69 50 74 63 L81 80 L94 46 C96 40 99 37 104 35 C97 44 91 58 83 84 H77 L68 62 C62 47 57 42 45 42 H31 V78 H45 C52 78 57 74 60 68 L63 75 C59 81 52 84 44 84 H25 Z' fill='none' stroke='url(%23g)' stroke-width='3.2' stroke-linejoin='round'/%3E%3C/svg%3E`;
-      }
-
-      document.getElementById("navPresetBadge").textContent = presetInfo.badge;
-      document.getElementById("heroBadgeText").textContent = presetInfo.hero;
-      document.getElementById("countdownSection").classList.toggle("hidden", !currentSettings.showCountdown);
-      document.getElementById("release").classList.toggle("hidden", !currentSettings.showSubscribe);
-
-      const tg = currentSettings.telegram || "https://t.me/DV_Projects";
-      const gh = currentSettings.github || "https://github.com/dvxproject";
-      const em = currentSettings.email || "dv.xproject@gmail.com";
-
-      document.getElementById("linkTelegram").href = tg;
-      document.getElementById("linkGithub").href = gh;
-      document.getElementById("linkEmail").href = `mailto:${em}`;
-      document.getElementById("linkEmail").textContent = em;
-
-      document.getElementById("aboutTelegramLink").href = tg;
-      document.getElementById("aboutGithubLink").href = gh;
-      document.getElementById("aboutEmailLink").href = `mailto:${em}`;
-      document.getElementById("aboutEmailLink").innerHTML = `<span>✉ ${em}</span>`;
-
-      renderPresetOptions();
-      document.getElementById("primaryColorPicker").value = currentSettings.primaryColor;
-      document.getElementById("primaryColorHex").value = currentSettings.primaryColor;
-      document.getElementById("accentColorPicker").value = currentSettings.accentColor;
-      document.getElementById("accentColorHex").value = currentSettings.accentColor;
-      document.getElementById("toggleCountdown").checked = currentSettings.showCountdown;
-      document.getElementById("toggleSubscribe").checked = currentSettings.showSubscribe;
-      document.getElementById("inputTelegram").value = tg;
-      document.getElementById("inputGithub").value = gh;
-      document.getElementById("inputEmail").value = em;
-    }
-
-    async function initStorage() {
-      try {
-        const localData = localStorage.getItem("dv-project-settings");
-        applySettings(localData ? JSON.parse(localData) : DEFAULT_SETTINGS);
-      } catch (e) { applySettings(DEFAULT_SETTINGS); }
-
-      if (typeof __firebase_config !== "undefined") {
-        try {
-          const { initializeApp } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js");
-          const { getAuth, signInAnonymously, signInWithCustomToken } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js");
-          const { getFirestore, doc, setDoc, onSnapshot } = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js");
-          const appId = typeof __app_id !== "undefined" ? __app_id : "dv-project-default";
-          const app = initializeApp(JSON.parse(__firebase_config));
-          const auth = getAuth(app);
-          const db = getFirestore(app);
-          if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) await signInWithCustomToken(auth, __initial_auth_token);
-          else await signInAnonymously(auth);
-          if (!auth.currentUser) return;
-          const settingsRef = doc(db, "artifacts", appId, "public", "data", "siteSettings", "active");
-          firestoreApi = { settingsRef, setDoc };
-          onSnapshot(settingsRef, (snap) => { if (snap.exists()) applySettings(snap.data()); });
-        } catch (err) {}
-      }
-    }
-    initStorage();
-
     // =========================================
-    // ІНТЕРАКТИВНЕ ПРЕВ'Ю DV CLEANER BETA 1.0
+    // ІНТЕРАКТИВНЕ ТА ПЛАВНЕ ПРЕВ'Ю DV CLEANER BETA 1.0
     // =========================================
+    const CIRCUMFERENCE = 2 * Math.PI * 40; // ~251.33
     const previewTitle = document.getElementById("previewPanelTitle");
     const previewSubtitle = document.getElementById("previewPanelSubtitle");
     const previewRefreshBtn = document.getElementById("previewRefreshBtn");
+    const ringCyan = document.getElementById("previewRingCyan");
+    const ringMagenta = document.getElementById("previewRingMagenta");
     const previewViews = {
       analytics: document.getElementById("previewViewAnalytics"),
       uninstaller: document.getElementById("previewViewUninstaller"),
       history: document.getElementById("previewViewHistory")
     };
+
+    let currentPercentNum = 70;
+    let percentAnimFrame = null;
+
+    function animatePercent(targetNum) {
+      cancelAnimationFrame(percentAnimFrame);
+      const el = document.getElementById("previewPercent");
+      const startNum = currentPercentNum;
+      const startTime = performance.now();
+      const duration = 680;
+      function tick(now) {
+        const t = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 3); // easeOutCubic
+        const val = Math.round(startNum + (targetNum - startNum) * eased);
+        el.textContent = val + "%";
+        if (t < 1) {
+          percentAnimFrame = requestAnimationFrame(tick);
+        } else {
+          currentPercentNum = targetNum;
+        }
+      }
+      percentAnimFrame = requestAnimationFrame(tick);
+    }
+
+    function applyPreviewMetrics({ percent, s1, s2, s3, b1, b2, b3, c1, c2 }) {
+      const targetNum = parseInt(percent, 10);
+      animatePercent(targetNum);
+
+      // Плавна анімація SVG-кілець діаграми
+      const offsetCyan = CIRCUMFERENCE * (1 - c1 / 100);
+      const offsetMagenta = CIRCUMFERENCE * (1 - c2 / 100);
+      ringCyan.style.strokeDashoffset = offsetCyan.toFixed(2);
+      ringMagenta.style.strokeDashoffset = offsetMagenta.toFixed(2);
+
+      // Плавне оновлення значень та прогрес-барів
+      const s1El = document.getElementById("previewSize1");
+      const s2El = document.getElementById("previewSize2");
+      const s3El = document.getElementById("previewSize3");
+      [s1El, s2El, s3El].forEach((el) => {
+        el.style.transition = "opacity 0.25s ease";
+        el.style.opacity = "0.25";
+      });
+
+      setTimeout(() => {
+        s1El.textContent = s1;
+        s2El.textContent = s2;
+        s3El.textContent = s3;
+        [s1El, s2El, s3El].forEach((el) => el.style.opacity = "1");
+      }, 150);
+
+      document.getElementById("previewBar1").style.width = b1;
+      document.getElementById("previewBar2").style.width = b2;
+      document.getElementById("previewBar3").style.width = b3;
+    }
 
     const previewTabMeta = {
       cleaning: {
@@ -1218,20 +987,14 @@
         subtitle: "Готово до безпечного очищення тимчасових файлів і кешу браузерів",
         btn: "Очистити",
         view: "analytics",
-        percent: "70%",
-        s1: "21,7 ГБ", s2: "3,4 ГБ", s3: "0,8 ГБ",
-        b1: "80%", b2: "42%", b3: "18%",
-        donut: "conic-gradient(var(--dv-cyan) 0% 24%, var(--dv-magenta) 24% 70%, var(--preview-bar-bg) 70% 100%)"
+        metrics: { percent: "70%", s1: "21,7 ГБ", s2: "3,4 ГБ", s3: "0,8 ГБ", b1: "80%", b2: "42%", b3: "18%", c1: 24, c2: 70 }
       },
       analytics: {
         title: "Аналітика дисків",
         subtitle: "Швидкий огляд зайнятого простору та системного кешу",
         btn: "Оновити",
         view: "analytics",
-        percent: "62%",
-        s1: "19,4 ГБ", s2: "2,1 ГБ", s3: "0,5 ГБ",
-        b1: "72%", b2: "30%", b3: "12%",
-        donut: "conic-gradient(var(--dv-cyan) 0% 34%, var(--dv-magenta) 34% 62%, var(--preview-bar-bg) 62% 100%)"
+        metrics: { percent: "62%", s1: "19,4 ГБ", s2: "2,1 ГБ", s3: "0,5 ГБ", b1: "72%", b2: "30%", b3: "12%", c1: 34, c2: 62 }
       },
       uninstaller: {
         title: "Видалення програм",
@@ -1248,30 +1011,52 @@
     };
 
     let activePreviewTab = "cleaning";
+    let previewSwitchTimer = null;
 
     function switchPreviewTab(tabKey) {
+      if (activePreviewTab === tabKey) return;
       activePreviewTab = tabKey;
       const meta = previewTabMeta[tabKey] || previewTabMeta.cleaning;
       document.querySelectorAll("[data-preview-tab]").forEach((btn) => {
         btn.classList.toggle("active", btn.getAttribute("data-preview-tab") === tabKey);
       });
-      previewTitle.textContent = meta.title;
-      previewSubtitle.textContent = meta.subtitle;
-      previewRefreshBtn.textContent = meta.btn;
 
-      Object.values(previewViews).forEach((el) => el.classList.add("hidden"));
-      previewViews[meta.view].classList.remove("hidden");
+      const currentView = Object.values(previewViews).find((el) => !el.classList.contains("hidden"));
+      const nextView = previewViews[meta.view];
 
-      if (meta.view === "analytics") {
-        document.getElementById("previewPercent").textContent = meta.percent;
-        document.getElementById("previewSize1").textContent = meta.s1;
-        document.getElementById("previewSize2").textContent = meta.s2;
-        document.getElementById("previewSize3").textContent = meta.s3;
-        document.getElementById("previewBar1").style.width = meta.b1;
-        document.getElementById("previewBar2").style.width = meta.b2;
-        document.getElementById("previewBar3").style.width = meta.b3;
-        document.getElementById("previewDonut").style.background = meta.donut;
-      }
+      previewTitle.classList.add("preview-text-fading");
+      previewSubtitle.classList.add("preview-text-fading");
+      previewRefreshBtn.classList.add("preview-text-fading");
+      if (currentView && currentView !== nextView) currentView.classList.add("preview-fading");
+
+      clearTimeout(previewSwitchTimer);
+      previewSwitchTimer = setTimeout(() => {
+        previewTitle.textContent = meta.title;
+        previewSubtitle.textContent = meta.subtitle;
+        previewRefreshBtn.textContent = meta.btn;
+
+        if (currentView && currentView !== nextView) {
+          currentView.classList.add("hidden");
+          currentView.classList.remove("preview-fading");
+        }
+
+        nextView.classList.remove("hidden");
+        if (currentView !== nextView) {
+          nextView.classList.add("preview-fading");
+        }
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            nextView.classList.remove("preview-fading");
+            previewTitle.classList.remove("preview-text-fading");
+            previewSubtitle.classList.remove("preview-text-fading");
+            previewRefreshBtn.classList.remove("preview-text-fading");
+            if (meta.view === "analytics" && meta.metrics) {
+              applyPreviewMetrics(meta.metrics);
+            }
+          });
+        });
+      }, 170);
     }
 
     document.querySelectorAll("[data-preview-tab]").forEach((btn) => {
@@ -1285,18 +1070,6 @@
       { percent: "62%", s1: "19,4 ГБ", s2: "2,1 ГБ", s3: "0,5 ГБ", b1: "72%", b2: "30%", b3: "12%", c1: 34, c2: 62 }
     ];
     let analyticsIdx = 0;
-
-    function applyPreviewMetrics({ percent, s1, s2, s3, b1, b2, b3, c1, c2 }) {
-      document.getElementById("previewPercent").textContent = percent;
-      document.getElementById("previewSize1").textContent = s1;
-      document.getElementById("previewSize2").textContent = s2;
-      document.getElementById("previewSize3").textContent = s3;
-      document.getElementById("previewBar1").style.width = b1;
-      document.getElementById("previewBar2").style.width = b2;
-      document.getElementById("previewBar3").style.width = b3;
-      document.getElementById("previewDonut").style.background =
-        `conic-gradient(var(--dv-cyan) 0% ${c1}%, var(--dv-magenta) ${c1}% ${c2}%, var(--preview-bar-bg) ${c2}% 100%)`;
-    }
 
     previewRefreshBtn.addEventListener("click", () => {
       if (activePreviewTab === "cleaning") {
@@ -1317,539 +1090,39 @@
       }
     });
 
-    // МЕНЕДЖЕР ІКОНОК
-    const CUSTOM_ICONS_KEY = "dv-project-custom-icons";
-    const ICON_SLOTS = [
-      { key: "logo", label: "Логотип DV Project", sizeLabel: "40×40 / 32×32" },
-      { key: "cleaning", label: "Очищення", sizeLabel: "24×24" },
-      { key: "analytics", label: "Аналітика дисків", sizeLabel: "24×24" },
-      { key: "uninstaller", label: "Видалення програм", sizeLabel: "24×24" },
-      { key: "history", label: "Історія сканувань", sizeLabel: "24×24" },
-      { key: "exclusions", label: "Виключення", sizeLabel: "24×24" },
-      { key: "settings", label: "Налаштування", sizeLabel: "24×24" },
-      { key: "about", label: "Про нас", sizeLabel: "24×24" }
-    ];
-    const defaultIconMarkup = {};
-    ICON_SLOTS.forEach(({ key }) => {
-      const el = document.querySelector(`[data-icon-slot="${key}"]`);
-      if (el) defaultIconMarkup[key] = el.innerHTML;
-    });
-    let customIcons = {};
-    try { const si = localStorage.getItem(CUSTOM_ICONS_KEY); if (si) customIcons = JSON.parse(si) || {}; } catch (e) {}
-    function saveCustomIcons() { try { localStorage.setItem(CUSTOM_ICONS_KEY, JSON.stringify(customIcons)); } catch (e) {} }
-    function renderIconMarkup(key) {
-      const val = customIcons[key];
-      if (!val) return defaultIconMarkup[key] || "";
-      if (typeof val === "string" && val.trim().startsWith("<svg")) return val.trim();
-      return `<img src="${String(val).replace(/"/g, "&quot;")}" alt="${key}" class="w-full h-full object-contain" />`;
-    }
-    function applyIconSlot(key) {
-      const markup = renderIconMarkup(key);
-      document.querySelectorAll(`[data-icon-slot="${key}"]`).forEach((el) => { el.innerHTML = markup; });
-    }
-    function applyAllIcons() { ICON_SLOTS.forEach(({ key }) => applyIconSlot(key)); }
-    function renderIconManager() {
-      const container = document.getElementById("iconManagerList");
-      if (!container) return;
-      container.innerHTML = "";
-      ICON_SLOTS.forEach(({ key, label, sizeLabel }) => {
-        const isCustom = Boolean(customIcons[key]);
-        const card = document.createElement("div");
-        card.className = "rounded-2xl p-3.5 border space-y-2.5";
-        card.style.background = "var(--input-bg)";
-        card.style.borderColor = isCustom ? "var(--dv-cyan)" : "var(--border-subtle)";
-        const top = document.createElement("div");
-        top.className = "flex items-center justify-between gap-3";
-        top.innerHTML = `<div class="flex items-center gap-3 min-w-0"><div class="w-10 h-10 rounded-xl border flex items-center justify-center p-1.5 shrink-0" style="background: var(--dv-bg-accent); border-color: var(--border-subtle);">${renderIconMarkup(key)}</div><div class="min-w-0"><div class="text-xs font-bold truncate">${label}</div><div class="text-[10px] font-mono-tech" style="color: var(--text-muted);">${sizeLabel} • ${isCustom ? "Користувацька" : "Стандартна"}</div></div></div>`;
-        const actions = document.createElement("div");
-        actions.className = "flex items-center gap-1.5 shrink-0";
-        const fileInput = document.createElement("input");
-        fileInput.type = "file"; fileInput.accept = ".png,.svg,.jpg,.jpeg,.webp"; fileInput.className = "hidden";
-        fileInput.addEventListener("change", (e) => {
-          const f = e.target.files?.[0]; if (!f) return;
-          const r = new FileReader();
-          r.onload = () => { customIcons[key] = r.result; saveCustomIcons(); applyIconSlot(key); renderIconManager(); showToast(`✓ Іконку «${label}» оновлено!`); };
-          r.readAsDataURL(f);
-        });
-        const uploadBtn = document.createElement("button");
-        uploadBtn.type = "button"; uploadBtn.className = "dv-btn-secondary px-2.5 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer";
-        uploadBtn.textContent = "Файл"; uploadBtn.addEventListener("click", () => fileInput.click());
-        const resetBtn = document.createElement("button");
-        resetBtn.type = "button"; resetBtn.className = "px-2.5 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer border";
-        resetBtn.style.borderColor = "var(--border-subtle)"; resetBtn.style.color = isCustom ? "#fb7185" : "var(--text-muted)";
-        resetBtn.disabled = !isCustom; resetBtn.textContent = "Скинути";
-        resetBtn.addEventListener("click", () => { delete customIcons[key]; saveCustomIcons(); applyIconSlot(key); renderIconManager(); showToast(`Іконку «${label}» скинуто.`); });
-        actions.appendChild(fileInput); actions.appendChild(uploadBtn); actions.appendChild(resetBtn); top.appendChild(actions);
-        const bottom = document.createElement("div"); bottom.className = "flex items-center gap-2";
-        const input = document.createElement("input"); input.type = "text"; input.placeholder = "Вставте https://... або <svg>...</svg>";
-        input.className = "dv-input flex-1 min-w-0 px-3 py-1.5 rounded-lg text-[11px] font-mono";
-        if (isCustom && !String(customIcons[key]).startsWith("data:")) input.value = customIcons[key];
-        const applyBtn = document.createElement("button"); applyBtn.type = "button";
-        applyBtn.className = "dv-btn-primary px-3 py-1.5 rounded-lg text-[11px] font-semibold cursor-pointer shrink-0";
-        applyBtn.textContent = "Застосувати";
-        applyBtn.addEventListener("click", () => {
-          const val = input.value.trim(); if (!val) return;
-          customIcons[key] = val; saveCustomIcons(); applyIconSlot(key); renderIconManager(); showToast(`✓ Іконку «${label}» оновлено!`);
-        });
-        bottom.appendChild(input); bottom.appendChild(applyBtn);
-        card.appendChild(top); card.appendChild(bottom); container.appendChild(card);
-      });
-    }
-    applyAllIcons(); renderIconManager();
-    document.getElementById("resetAllIconsBtn").addEventListener("click", () => {
-      customIcons = {}; saveCustomIcons(); applyAllIcons(); renderIconManager(); showToast("Усі іконки скинуто.");
-    });
-
-    // ВІЗУАЛЬНИЙ КОНСТРУКТОР (PAGE BUILDER)
-    const PB_KEY = "dv_page_builder_v1";
-    const WIDGET_LABELS = {
-      text: "Текст / Заголовок",
-      button: "Кнопка (CTA)",
-      card: "Картка проєкту",
-      image: "Зображення / Банер",
-      spacer: "Відступ / Лінія",
-      grid: "Сітка (2/3 колонки)",
-      html: "HTML / Custom Embed"
-    };
-
-    let pbState = [];
-    let pbSelectedId = null;
-    let pbHistory = [];
-    let pbFuture = [];
-    let pbPreviewMode = false;
-    let pbDragIndex = null;
-
-    function pbUid() { return "blk_" + Math.random().toString(36).slice(2, 8); }
-    function pbClone(obj) { return JSON.parse(JSON.stringify(obj)); }
-    function pbPushHistory() { pbHistory.push(pbClone(pbState)); if (pbHistory.length > 30) pbHistory.shift(); pbFuture = []; }
-    function pbLoad() { try { const raw = localStorage.getItem(PB_KEY); if (raw) pbState = JSON.parse(raw) || []; } catch (e) { pbState = []; } }
-    function pbSave() {
-      try { localStorage.setItem(PB_KEY, JSON.stringify(pbState)); showToast("✓ Структуру сторінки збережено!"); }
-      catch (e) { showToast("Помилка збереження у localStorage."); }
-    }
-
-    function pbCreateWidget(type) {
-      const base = {
-        id: pbUid(), type, visible: true,
-        styles: { paddingY: "20px", marginY: "8px", align: "left", accentColor: "", radius: "24px", width: "100%" },
-        props: {}, columns: []
-      };
-      if (type === "text") base.props = { level: "h2", text: "Новий заголовок секції" };
-      if (type === "button") base.props = { text: "Перейти", url: "#release", style: "primary" };
-      if (type === "card") base.props = { title: "Новий проєкт DV", version: "Beta 1.0", description: "Короткий опис нової утиліти або модуля.", iconSlot: "logo", buttonText: "Детальніше", buttonUrl: "#release" };
-      if (type === "image") base.props = { url: "", alt: "Банер DV Project" };
-      if (type === "spacer") base.props = { height: "32px", divider: true };
-      if (type === "grid") {
-        base.props = { cols: 2 };
-        base.columns = [
-          { title: "Колонка 1", text: "Опис першої колонки" },
-          { title: "Колонка 2", text: "Опис другої колонки" }
-        ];
-      }
-      if (type === "html") base.props = { code: '<div class="text-sm opacity-80">Вставте свій HTML / Embed (YouTube тощо)</div>' };
-      return base;
-    }
-
-    function pbRenderPage() {
-      const root = document.getElementById("dv-builder-root");
-      if (!root) return;
-      root.innerHTML = "";
-      pbState.forEach((blk) => {
-        if (!blk.visible && pbPreviewMode) return;
-        const wrap = document.createElement("div");
-        wrap.className = `dv-pb-block ${!blk.visible ? "dv-pb-hidden hidden" : ""}`;
-        if (!blk.visible && document.body.classList.contains("dv-builder-editing")) wrap.classList.remove("hidden");
-        wrap.style.paddingTop = blk.styles.paddingY || "0px";
-        wrap.style.paddingBottom = blk.styles.paddingY || "0px";
-        wrap.style.marginTop = blk.styles.marginY || "0px";
-        wrap.style.marginBottom = blk.styles.marginY || "0px";
-        wrap.style.textAlign = blk.styles.align || "left";
-        const accent = blk.styles.accentColor || "var(--dv-cyan)";
-
-        if (blk.type === "text") {
-          const tag = ["h1", "h2", "h3", "p"].includes(blk.props.level) ? blk.props.level : "h2";
-          const cls = tag === "h1" ? "text-4xl font-bold" : tag === "h2" ? "text-2xl sm:text-3xl font-bold" : tag === "h3" ? "text-xl font-bold" : "text-sm sm:text-base opacity-80";
-          wrap.innerHTML = `<${tag} class="${cls}">${blk.props.text || ""}</${tag}>`;
-        } else if (blk.type === "button") {
-          const cls = blk.props.style === "secondary" ? "dv-btn-secondary" : "dv-btn-primary";
-          wrap.innerHTML = `<a href="${blk.props.url || "#"}" class="${cls} inline-flex items-center px-6 py-3 rounded-2xl text-sm font-semibold">${blk.props.text || "Кнопка"}</a>`;
-        } else if (blk.type === "card") {
-          wrap.innerHTML = `
-            <div class="glass-card rounded-3xl p-7 text-left" style="border-radius: ${blk.styles.radius || "24px"};">
-              <div class="flex items-center justify-between gap-3 mb-4">
-                <span data-icon-slot="${blk.props.iconSlot || "logo"}" class="w-10 h-10 shrink-0">${renderIconMarkup(blk.props.iconSlot || "logo")}</span>
-                <span class="text-[11px] font-mono-tech px-2.5 py-0.5 rounded-full border" style="color: ${accent}; border-color: var(--border-subtle);">${blk.props.version || "Beta"}</span>
-              </div>
-              <h3 class="text-xl font-bold mb-2">${blk.props.title || ""}</h3>
-              <p class="text-sm mb-5" style="color: var(--text-secondary);">${blk.props.description || ""}</p>
-              ${blk.props.buttonText ? `<a href="${blk.props.buttonUrl || "#"}" class="dv-btn-primary inline-flex px-5 py-2.5 rounded-xl text-xs font-semibold">${blk.props.buttonText}</a>` : ""}
-            </div>`;
-        } else if (blk.type === "image") {
-          wrap.innerHTML = blk.props.url
-            ? `<img src="${blk.props.url}" alt="${blk.props.alt || ""}" class="mx-auto object-cover" style="width:${blk.styles.width || "100%"}; border-radius:${blk.styles.radius || "24px"};" />`
-            : `<div class="glass-card p-8 text-center text-xs" style="border-radius:${blk.styles.radius || "24px"}; color: var(--text-muted);">Вкажіть URL зображення або завантажте файл в інспекторі.</div>`;
-        } else if (blk.type === "spacer") {
-          wrap.innerHTML = `<div style="height:${blk.props.height || "32px"}; display:flex; align-items:center;">${blk.props.divider ? '<hr class="dv-pb-divider w-full" />' : ""}</div>`;
-        } else if (blk.type === "grid") {
-          const cols = Number(blk.props.cols) === 3 ? 3 : 2;
-          const items = (blk.columns || []).slice(0, cols).map((c) => `
-            <div class="glass-card rounded-2xl p-5 text-left">
-              <h4 class="font-bold text-base mb-1.5">${c.title || ""}</h4>
-              <p class="text-xs" style="color: var(--text-secondary);">${c.text || ""}</p>
-            </div>`).join("");
-          wrap.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-${cols} gap-4">${items}</div>`;
-        } else if (blk.type === "html") {
-          wrap.innerHTML = blk.props.code || "";
-        }
-        root.appendChild(wrap);
-      });
-    }
-
-    function pbRenderList() {
-      const list = document.getElementById("pbBlocksList");
-      if (!list) return;
-      list.innerHTML = "";
-      if (pbState.length === 0) {
-        list.innerHTML = `<div class="rounded-xl p-4 border text-xs text-center" style="border-color: var(--border-subtle); color: var(--text-muted);">Поки немає додаткових блоків. Натисніть «+» вище, щоб додати перший віджет.</div>`;
-        return;
-      }
-      pbState.forEach((blk, idx) => {
-        const item = document.createElement("div");
-        item.draggable = true;
-        item.className = "rounded-xl p-2.5 border flex items-center justify-between gap-2 text-xs cursor-move transition-colors";
-        item.style.background = "var(--input-bg)";
-        item.style.borderColor = pbSelectedId === blk.id ? "var(--dv-cyan)" : "var(--border-subtle)";
-
-        item.addEventListener("dragstart", () => { pbDragIndex = idx; });
-        item.addEventListener("dragover", (e) => { e.preventDefault(); item.classList.add("dv-pb-drag-over"); });
-        item.addEventListener("dragleave", () => item.classList.remove("dv-pb-drag-over"));
-        item.addEventListener("drop", (e) => {
-          e.preventDefault(); item.classList.remove("dv-pb-drag-over");
-          if (pbDragIndex === null || pbDragIndex === idx) return;
-          pbPushHistory();
-          const [moved] = pbState.splice(pbDragIndex, 1);
-          pbState.splice(idx, 0, moved);
-          pbDragIndex = null;
-          pbSyncAll();
-        });
-
-        const title = document.createElement("div");
-        title.className = "min-w-0 flex-1 cursor-pointer";
-        title.innerHTML = `<div class="font-semibold truncate">${WIDGET_LABELS[blk.type] || blk.type}</div><div class="text-[10px] opacity-60 truncate">${blk.props.title || blk.props.text || blk.id}</div>`;
-        title.addEventListener("click", () => { pbSelectedId = blk.id; pbRenderList(); pbRenderInspector(); });
-
-        const btns = document.createElement("div");
-        btns.className = "flex items-center gap-1 shrink-0";
-        const mkBtn = (label, titleAttr, fn) => {
-          const b = document.createElement("button");
-          b.type = "button"; b.textContent = label; b.title = titleAttr;
-          b.className = "px-1.5 py-1 rounded-lg hover:bg-white/10 cursor-pointer";
-          b.addEventListener("click", (e) => { e.stopPropagation(); fn(); });
-          return b;
-        };
-        btns.appendChild(mkBtn(blk.visible ? "👁" : "🚫", "Приховати / показати", () => { pbPushHistory(); blk.visible = !blk.visible; pbSyncAll(); }));
-        btns.appendChild(mkBtn("↑", "Вгору", () => { if (idx === 0) return; pbPushHistory(); [pbState[idx - 1], pbState[idx]] = [pbState[idx], pbState[idx - 1]]; pbSyncAll(); }));
-        btns.appendChild(mkBtn("↓", "Вниз", () => { if (idx === pbState.length - 1) return; pbPushHistory(); [pbState[idx + 1], pbState[idx]] = [pbState[idx], pbState[idx + 1]]; pbSyncAll(); }));
-        btns.appendChild(mkBtn("🗑", "Видалити", () => { pbPushHistory(); pbState.splice(idx, 1); if (pbSelectedId === blk.id) pbSelectedId = null; pbSyncAll(); }));
-
-        item.appendChild(title); item.appendChild(btns); list.appendChild(item);
-      });
-    }
-
-    function pbRenderInspector() {
-      const box = document.getElementById("pbInspector");
-      if (!box) return;
-      const blk = pbState.find((b) => b.id === pbSelectedId);
-      if (!blk) {
-        box.innerHTML = `<p style="color: var(--text-muted);">Виберіть будь-який блок зліва або додайте новий, щоб відредагувати його вміст і стилі.</p>`;
-        return;
-      }
-      box.innerHTML = "";
-      const addField = (label, el) => {
-        const w = document.createElement("div");
-        const l = document.createElement("label");
-        l.className = "block text-[11px] font-medium mb-1"; l.style.color = "var(--text-secondary)"; l.textContent = label;
-        w.appendChild(l); w.appendChild(el); box.appendChild(w);
-      };
-      const mkInput = (val, onChange, ph = "") => {
-        const inp = document.createElement("input");
-        inp.type = "text"; inp.value = val || ""; inp.placeholder = ph;
-        inp.className = "dv-input w-full px-3 py-1.5 rounded-lg text-xs";
-        inp.addEventListener("input", (e) => { onChange(e.target.value); pbRenderPage(); });
-        return inp;
-      };
-      const mkArea = (val, onChange) => {
-        const ta = document.createElement("textarea");
-        ta.rows = 3; ta.value = val || ""; ta.className = "dv-input w-full px-3 py-1.5 rounded-lg text-xs font-mono";
-        ta.addEventListener("input", (e) => { onChange(e.target.value); pbRenderPage(); });
-        return ta;
-      };
-
-      if (blk.type === "text") {
-        const sel = document.createElement("select"); sel.className = "dv-input w-full px-3 py-1.5 rounded-lg text-xs";
-        ["h1", "h2", "h3", "p"].forEach((t) => { const o = document.createElement("option"); o.value = t; o.textContent = t.toUpperCase(); sel.appendChild(o); });
-        sel.value = blk.props.level || "h2"; sel.addEventListener("change", (e) => { blk.props.level = e.target.value; pbRenderPage(); });
-        addField("Рівень заголовка", sel);
-        addField("Текст", mkInput(blk.props.text, (v) => { blk.props.text = v; }));
-      } else if (blk.type === "button") {
-        addField("Текст кнопки", mkInput(blk.props.text, (v) => { blk.props.text = v; }));
-        addField("Посилання (URL або #якір)", mkInput(blk.props.url, (v) => { blk.props.url = v; }));
-        const sel = document.createElement("select"); sel.className = "dv-input w-full px-3 py-1.5 rounded-lg text-xs";
-        [["primary", "Основна (неон)"], ["secondary", "Вторинна"]].forEach(([v, t]) => { const o = document.createElement("option"); o.value = v; o.textContent = t; sel.appendChild(o); });
-        sel.value = blk.props.style || "primary"; sel.addEventListener("change", (e) => { blk.props.style = e.target.value; pbRenderPage(); });
-        addField("Стиль кнопки", sel);
-      } else if (blk.type === "card") {
-        addField("Назва проєкту", mkInput(blk.props.title, (v) => { blk.props.title = v; }));
-        addField("Версія / бейдж", mkInput(blk.props.version, (v) => { blk.props.version = v; }));
-        addField("Опис", mkArea(blk.props.description, (v) => { blk.props.description = v; }));
-        addField("Текст кнопки", mkInput(blk.props.buttonText, (v) => { blk.props.buttonText = v; }));
-        addField("Посилання кнопки", mkInput(blk.props.buttonUrl, (v) => { blk.props.buttonUrl = v; }));
-      } else if (blk.type === "image") {
-        addField("URL зображення", mkInput(blk.props.url, (v) => { blk.props.url = v; }, "https://..."));
-        const fi = document.createElement("input"); fi.type = "file"; fi.accept = "image/*"; fi.className = "text-[11px]";
-        fi.addEventListener("change", (e) => {
-          const f = e.target.files?.[0]; if (!f) return;
-          const r = new FileReader(); r.onload = () => { blk.props.url = r.result; pbRenderPage(); pbRenderInspector(); }; r.readAsDataURL(f);
-        });
-        addField("Або завантажити файл", fi);
-        addField("Ширина (напр. 100%, 480px)", mkInput(blk.styles.width, (v) => { blk.styles.width = v; }));
-        addField("Заокруглення (напр. 24px)", mkInput(blk.styles.radius, (v) => { blk.styles.radius = v; }));
-      } else if (blk.type === "spacer") {
-        addField("Висота відступу (напр. 40px)", mkInput(blk.props.height, (v) => { blk.props.height = v; }));
-        const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = Boolean(blk.props.divider);
-        cb.addEventListener("change", (e) => { blk.props.divider = e.target.checked; pbRenderPage(); });
-        addField("Показувати неонову лінію-розділювач", cb);
-      } else if (blk.type === "grid") {
-        const sel = document.createElement("select"); sel.className = "dv-input w-full px-3 py-1.5 rounded-lg text-xs";
-        [2, 3].forEach((n) => { const o = document.createElement("option"); o.value = n; o.textContent = `${n} колонки`; sel.appendChild(o); });
-        sel.value = blk.props.cols || 2;
-        sel.addEventListener("change", (e) => {
-          const n = Number(e.target.value); blk.props.cols = n;
-          while (blk.columns.length < n) blk.columns.push({ title: `Колонка ${blk.columns.length + 1}`, text: "Текст колонки" });
-          pbRenderPage(); pbRenderInspector();
-        });
-        addField("Кількість колонок", sel);
-        (blk.columns || []).slice(0, blk.props.cols || 2).forEach((col, i) => {
-          addField(`Колонка ${i + 1} — Заголовок`, mkInput(col.title, (v) => { col.title = v; }));
-          addField(`Колонка ${i + 1} — Текст`, mkInput(col.text, (v) => { col.text = v; }));
-        });
-      } else if (blk.type === "html") {
-        addField("HTML / Embed код", mkArea(blk.props.code, (v) => { blk.props.code = v; }));
-      }
-
-      const alignSel = document.createElement("select"); alignSel.className = "dv-input w-full px-3 py-1.5 rounded-lg text-xs";
-      [["left", "Ліворуч"], ["center", "По центру"], ["right", "Праворуч"]].forEach(([v, t]) => { const o = document.createElement("option"); o.value = v; o.textContent = t; alignSel.appendChild(o); });
-      alignSel.value = blk.styles.align || "left"; alignSel.addEventListener("change", (e) => { blk.styles.align = e.target.value; pbRenderPage(); });
-      addField("Вирівнювання", alignSel);
-      addField("Внутрішній відступ (padding Y)", mkInput(blk.styles.paddingY, (v) => { blk.styles.paddingY = v; }));
-      addField("Зовнішній відступ (margin Y)", mkInput(blk.styles.marginY, (v) => { blk.styles.marginY = v; }));
-    }
-
-    function pbSyncAll() { pbRenderPage(); pbRenderList(); pbRenderInspector(); }
-    pbLoad(); pbSyncAll();
-
-    document.querySelectorAll("[data-add-widget]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        pbPushHistory();
-        const w = pbCreateWidget(btn.getAttribute("data-add-widget"));
-        pbState.push(w); pbSelectedId = w.id; pbSyncAll();
-      });
-    });
-
-    document.getElementById("pbUndoBtn").addEventListener("click", () => {
-      if (!pbHistory.length) return;
-      pbFuture.push(pbClone(pbState)); pbState = pbHistory.pop(); pbSyncAll();
-    });
-    document.getElementById("pbRedoBtn").addEventListener("click", () => {
-      if (!pbFuture.length) return;
-      pbHistory.push(pbClone(pbState)); pbState = pbFuture.pop(); pbSyncAll();
-    });
-    document.getElementById("pbSaveBtn").addEventListener("click", pbSave);
-    document.getElementById("pbResetBtn").addEventListener("click", () => {
-      pbPushHistory(); pbState = []; pbSelectedId = null; localStorage.removeItem(PB_KEY); pbSyncAll(); showToast("Конструктор скинуто до початкового стану.");
-    });
-    document.getElementById("pbPreviewToggleBtn").addEventListener("click", (e) => {
-      pbPreviewMode = !pbPreviewMode;
-      document.body.classList.toggle("dv-builder-editing", !pbPreviewMode);
-      e.target.textContent = pbPreviewMode ? "✎ Повернутися до редагування" : "👁 Попередній перегляд";
-      pbRenderPage();
-    });
-    document.getElementById("pbExportBtn").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(pbState, null, 2)], { type: "application/json" });
-      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "dv-project-page.json"; a.click();
-    });
-    document.getElementById("pbImportInput").addEventListener("change", (e) => {
-      const f = e.target.files?.[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = () => {
-        try { const parsed = JSON.parse(r.result); if (Array.isArray(parsed)) { pbPushHistory(); pbState = parsed; pbSyncAll(); showToast("✓ JSON успішно імпортовано!"); } }
-        catch (err) { showToast("Помилка читання JSON."); }
-      };
-      r.readAsText(f);
-    });
-
-    // Перемикання 3 вкладок адмін-панелі
-    const tabBtnThemes = document.getElementById("tabBtnThemes");
-    const tabBtnIcons = document.getElementById("tabBtnIcons");
-    const tabBtnBuilder = document.getElementById("tabBtnBuilder");
-    const adminTabThemes = document.getElementById("adminTabThemes");
-    const adminTabIcons = document.getElementById("adminTabIcons");
-    const adminTabBuilder = document.getElementById("adminTabBuilder");
-
-    function switchAdminTab(tab) {
-      adminTabThemes.classList.toggle("hidden", tab !== "themes");
-      adminTabIcons.classList.toggle("hidden", tab !== "icons");
-      adminTabBuilder.classList.toggle("hidden", tab !== "builder");
-      document.body.classList.toggle("dv-builder-editing", tab === "builder" && !pbPreviewMode);
-      [
-        [tabBtnThemes, tab === "themes"],
-        [tabBtnIcons, tab === "icons"],
-        [tabBtnBuilder, tab === "builder"]
-      ].forEach(([btn, active]) => {
-        btn.classList.toggle("dv-btn-primary", active);
-        btn.style.color = active ? "#ffffff" : "var(--text-secondary)";
-      });
-      if (tab === "icons") renderIconManager();
-      if (tab === "builder") pbSyncAll();
-    }
-    tabBtnThemes.addEventListener("click", () => switchAdminTab("themes"));
-    tabBtnIcons.addEventListener("click", () => switchAdminTab("icons"));
-    tabBtnBuilder.addEventListener("click", () => switchAdminTab("builder"));
-
-    // ЛОГІКА ПРИХОВАНОЇ АДМІН-ПАНЕЛІ (Тільки Ctrl+Shift+A або #admin)
-    const adminModal = document.getElementById("adminModal");
-    const adminLoginView = document.getElementById("adminLoginView");
-    const adminDashboardView = document.getElementById("adminDashboardView");
-    const adminPasswordInput = document.getElementById("adminPasswordInput");
-    const adminAuthError = document.getElementById("adminAuthError");
-
-    function openAdminModal() {
-      adminModal.classList.remove("hidden"); adminModal.classList.add("flex");
-      if (sessionStorage.getItem("dv-admin-auth") === "true") {
-        adminLoginView.classList.add("hidden"); adminDashboardView.classList.remove("hidden");
-      } else {
-        adminLoginView.classList.remove("hidden"); adminDashboardView.classList.add("hidden");
-        adminAuthError.classList.add("hidden"); adminPasswordInput.value = "";
-        setTimeout(() => adminPasswordInput.focus(), 80);
-      }
-    }
-    function closeAdminModal() {
-      adminModal.classList.add("hidden"); adminModal.classList.remove("flex");
-      document.body.classList.remove("dv-builder-editing");
-    }
-    document.getElementById("closeAdminBtn").addEventListener("click", closeAdminModal);
-    adminModal.addEventListener("click", (e) => { if (e.target === adminModal) closeAdminModal(); });
-    document.addEventListener("keydown", (e) => {
-      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "a") { e.preventDefault(); openAdminModal(); }
-    });
-    if (window.location.hash === "#admin") openAdminModal();
-    window.addEventListener("hashchange", () => { if (window.location.hash === "#admin") openAdminModal(); });
-
-    document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      if (adminPasswordInput.value === ADMIN_PASSWORD) {
-        sessionStorage.setItem("dv-admin-auth", "true");
-        adminAuthError.classList.add("hidden"); adminLoginView.classList.add("hidden"); adminDashboardView.classList.remove("hidden");
-      } else { adminAuthError.classList.remove("hidden"); }
-    });
-    document.getElementById("logoutAdminBtn").addEventListener("click", () => {
-      sessionStorage.removeItem("dv-admin-auth"); closeAdminModal(); showToast("Ви вийшли з адмін-панелі.");
-    });
-
-    document.getElementById("presetSelect").addEventListener("change", (e) => {
-      const p = getAllPresets()[e.target.value]; if (!p) return;
-      document.getElementById("primaryColorPicker").value = p.cyan;
-      document.getElementById("primaryColorHex").value = p.cyan;
-      document.getElementById("accentColorPicker").value = p.magenta;
-      document.getElementById("accentColorHex").value = p.magenta;
-      applySettings({ ...currentSettings, preset: e.target.value, primaryColor: p.cyan, accentColor: p.magenta, customBg: p.bg || "", customGlow: p.glow !== false });
-    });
-
-    function bindColorPair(pickerId, hexId) {
-      const picker = document.getElementById(pickerId); const hex = document.getElementById(hexId);
-      picker.addEventListener("input", (e) => { hex.value = e.target.value; });
-      hex.addEventListener("input", (e) => { if (/^#[0-9a-fA-F]{6}$/.test(e.target.value)) picker.value = e.target.value; });
-    }
-    bindColorPair("newThemeCyanPicker", "newThemeCyanHex");
-    bindColorPair("newThemeMagentaPicker", "newThemeMagentaHex");
-    bindColorPair("newThemeBgPicker", "newThemeBgHex");
-    document.getElementById("newThemeMode").addEventListener("change", (e) => {
-      const bg = e.target.value === "light" ? "#f5f3ff" : "#090b08";
-      document.getElementById("newThemeBgPicker").value = bg; document.getElementById("newThemeBgHex").value = bg;
-    });
-    document.getElementById("createThemeBtn").addEventListener("click", () => {
-      const name = document.getElementById("newThemeName").value.trim();
-      if (!name) { showToast("Введіть назву нової теми."); return; }
-      const badge = document.getElementById("newThemeBadge").value.trim() || "Custom Theme";
-      const mode = document.getElementById("newThemeMode").value;
-      const cyan = document.getElementById("newThemeCyanPicker").value;
-      const magenta = document.getElementById("newThemeMagentaPicker").value;
-      const bg = document.getElementById("newThemeBgPicker").value;
-      const glow = document.getElementById("newThemeGlow").checked;
-      const key = "custom-" + Date.now();
-      customThemes[key] = { name, badge, hero: `${name} • ${badge}`, theme: mode, cyan, magenta, bg, glow };
-      saveCustomThemes();
-      const updated = { ...currentSettings, preset: key, primaryColor: cyan, accentColor: magenta, customBg: bg, customGlow: glow };
-      applySettings(updated); try { localStorage.setItem("dv-project-settings", JSON.stringify(updated)); } catch (e) {}
-      document.getElementById("newThemeName").value = ""; document.getElementById("newThemeBadge").value = "";
-      showToast(`✓ Тему «${name}» збережено та застосовано!`);
-    });
-    document.getElementById("resetThemesBtn").addEventListener("click", () => {
-      customThemes = {}; saveCustomThemes();
-      const p = PRESETS["dv-neon-volt"];
-      const updated = { ...currentSettings, preset: "dv-neon-volt", primaryColor: p.cyan, accentColor: p.magenta, customBg: p.bg, customGlow: true };
-      applySettings(updated); try { localStorage.setItem("dv-project-settings", JSON.stringify(updated)); } catch (e) {}
-      showToast("Усі власні теми скинуто до стандартних.");
-    });
-
-    const primaryPicker = document.getElementById("primaryColorPicker");
-    const primaryHex = document.getElementById("primaryColorHex");
-    const accentPicker = document.getElementById("accentColorPicker");
-    const accentHex = document.getElementById("accentColorHex");
-    primaryPicker.addEventListener("input", (e) => { primaryHex.value = e.target.value; document.documentElement.style.setProperty("--dv-cyan", e.target.value); });
-    primaryHex.addEventListener("input", (e) => { if (/^#[0-9a-fA-F]{6}$/.test(e.target.value)) { primaryPicker.value = e.target.value; document.documentElement.style.setProperty("--dv-cyan", e.target.value); } });
-    accentPicker.addEventListener("input", (e) => { accentHex.value = e.target.value; document.documentElement.style.setProperty("--dv-magenta", e.target.value); });
-    accentHex.addEventListener("input", (e) => { if (/^#[0-9a-fA-F]{6}$/.test(e.target.value)) { accentPicker.value = e.target.value; document.documentElement.style.setProperty("--dv-magenta", e.target.value); } });
-
-    document.getElementById("saveAdminSettingsBtn").addEventListener("click", async () => {
-      const updated = {
-        preset: document.getElementById("presetSelect").value,
-        primaryColor: document.getElementById("primaryColorPicker").value,
-        accentColor: document.getElementById("accentColorPicker").value,
-        showCountdown: document.getElementById("toggleCountdown").checked,
-        showSubscribe: document.getElementById("toggleSubscribe").checked,
-        telegram: document.getElementById("inputTelegram").value.trim() || "https://t.me/DV_Projects",
-        github: document.getElementById("inputGithub").value.trim() || "https://github.com/dvxproject",
-        email: document.getElementById("inputEmail").value.trim() || "dv.xproject@gmail.com"
-      };
-      applySettings(updated);
-      try { localStorage.setItem("dv-project-settings", JSON.stringify(updated)); } catch (e) {}
-      if (firestoreApi) {
-        try { await firestoreApi.setDoc(firestoreApi.settingsRef, updated); showToast("✓ Збережено та застосовано для всіх користувачів!"); return; } catch (e) {}
-      }
-      showToast("✓ Налаштування збережено локально!");
-    });
-
     // Таймер до 3 січня 2027
     const releaseDate = new Date("2027-01-03T00:00:00+02:00").getTime();
     function updateCountdown() {
-      const diff = releaseDate - Date.now(); if (diff <= 0) return;
+      const diff = releaseDate - Date.now();
+      if (diff <= 0) return;
       document.getElementById("cd-days").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
       document.getElementById("cd-hours").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
       document.getElementById("cd-minutes").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
       document.getElementById("cd-seconds").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
     }
-    updateCountdown(); setInterval(updateCountdown, 1000);
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
 
+    // Форма підписки (тимчасово показує повідомлення — Google Таблицю можна підключити пізніше)
     document.getElementById("subscribeForm").addEventListener("submit", (e) => {
-      e.preventDefault(); document.getElementById("successMessage").classList.remove("hidden"); document.getElementById("emailInput").value = "";
+      e.preventDefault();
+      document.getElementById("successMessage").classList.remove("hidden");
+      document.getElementById("emailInput").value = "";
+      showToast("✓ Дякуємо! Ви у списку очікування релізу.");
     });
+
     document.getElementById("betaDownloadBtn").addEventListener("click", () => {
       showToast("Збірка DV Cleaner Beta 1.0 буде доступна найближчим часом!");
     });
 
+    // Плавна поява блоків при скролі
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); } });
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
     }, { threshold: 0.12 });
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
   </script>
